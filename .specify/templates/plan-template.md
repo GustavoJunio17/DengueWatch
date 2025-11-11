@@ -31,6 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
+This project MUST be validated against the `DengueWatch Constitution` before Phase 0 is
+considered complete. At minimum the plan must document how it meets the following gates:
+
+- Vigilância Preventiva: evidence the feature enables predictive or early-alert behaviour.
+- Qualidade de Dados e Privacidade: data validation, metadata, and privacy handling described.
+- Baixo Custo & Resiliência: hardware choices, estimated per‑unit cost and offline behaviour.
+- Observabilidade & Versionamento: telemetry, health checks and versioning/migration plan.
+
 [Gates determined based on constitution file]
 
 ## Project Structure

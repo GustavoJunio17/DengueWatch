@@ -10,6 +10,14 @@ description: "Task list template for feature implementation"
 
 **Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
 
+**Constitution-driven tasks**: Every generated `tasks.md` MUST include, where applicable:
+
+- At least one task for data validation/ingestion (schema checks, metadata capture).
+- At least one task for observability (metrics, health endpoint, logging configuration).
+- Any tasks required for privacy/compliance (anonymization, retention policies, access controls).
+
+Include explicit task IDs for these items in Phase 2 or Phase N as appropriate.
+
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
