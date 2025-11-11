@@ -31,14 +31,19 @@ def main():
     parser.add_argument("--topic", default="sensors/dengue")
     parser.add_argument("--station", default="station-001")
     parser.add_argument("--interval", type=float, default=5.0, help="seconds between messages")
+    parser.add_argument("--count", type=int, default=0, help="number of messages to publish (0=forever)")
     args = parser.parse_args()
 
-    print(f"Publishing to mqtt://{args.broker}:{args.port} topic {args.topic}")
+    print(f"Conectando a mqtt://{args.broker}:{args.port} topic {args.topic}")
     try:
+        sent = 0
         while True:
             payload = make_payload(args.station)
             publish.single(args.topic, payload, hostname=args.broker, port=args.port)
-            print(f"Published: {payload}")
+            sent += 1
+            print(f"Mensagem enviada ({sent}): {payload}")
+            if args.count > 0 and sent >= args.count:
+                break
             time.sleep(args.interval)
     except KeyboardInterrupt:
         print("Stopped by user")
